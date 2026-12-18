@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S1",
+    "name": "Base observável",
+    "start": 1,
+    "end": 10,
+    "goal": "Disponibilizar dados validados e indicadores básicos de execução.",
+    "goal_result": "Atingido: ingestão, validação e KPIs disponíveis; detalhamento de alertas reordenado."
+  },
+  {
+    "id": "S2",
+    "name": "Triagem acionável",
+    "start": 11,
+    "end": 20,
+    "goal": "Identificar violações de SLA e oferecer triagem segura sem acionamento real.",
+    "goal_result": "Atingido: triagem e alertas dry-run; ajuste não planejado de cancelamentos incorporado."
+  },
+  {
+    "id": "S3",
+    "name": "Visibilidade gerencial",
+    "start": 21,
+    "end": 30,
+    "goal": "Entregar painel gerencial, exportação e trilha de qualidade reproduzível.",
+    "goal_result": "Atingido: painel, exportação e testes; exportação avançada permanece no backlog."
+  }
+]

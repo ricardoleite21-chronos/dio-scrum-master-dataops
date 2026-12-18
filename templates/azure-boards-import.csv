@@ -1,0 +1,16 @@
+﻿Work Item Type,Title,Description,Acceptance Criteria
+Product Backlog Item,Ingestão de execuções,"P01 — Como analista, quero carregar eventos para monitorar pipelines.","CSV determinístico, IDs exclusivos e esquema validado."
+Product Backlog Item,Validação de qualidade,"P02 — Como engenheiro, quero evitar registros inválidos.","Rejeitar status, SLA, duração e duplicidade inválidos."
+Product Backlog Item,Indicadores de operação,"P03 — Como gestor, quero visualizar volume e cumprimento de SLA.",Separar cancelamentos e calcular sucesso e SLA sobre execuções elegíveis.
+Product Backlog Item,Classificação de ocorrências,"P04 — Como analista, quero distinguir falhas, atrasos e cancelamentos.",Classificar cada execução sem acionar serviços externos.
+Product Backlog Item,Fila de triagem dry-run,"P05 — Como analista, quero priorizar ocorrências sem executar reparos.","Gerar recomendações somente leitura, classificadas por severidade."
+Product Backlog Item,Métricas de fluxo,"P06 — Como Scrum Team, queremos inspecionar a entrega.","Velocity, throughput, cycle time e WIP calculados respeitando carry-over."
+Product Backlog Item,Trilha de impedimentos,"P07 — Como Scrum Master, quero visualizar bloqueios.",Relacionar impedimentos a PBIs e contabilizar duração.
+Product Backlog Item,Tratamento de cancelamentos,"P08 — Como gestor, quero evitar classificar cancelamento como falha.",Cancelamentos excluídos do denominador de sucesso e SLA.
+Product Backlog Item,Dashboard de Sprints,"P09 — Como stakeholder, quero inspecionar evolução e objetivos.","Filtros por Sprint, burndown, burnup, velocidade e indicadores."
+Product Backlog Item,Exportar itens para Azure Boards,"P10 — Como PO, quero importar backlog no processo Scrum.","CSV Work Item Type, Title, Description e Acceptance Criteria sem IDs."
+Product Backlog Item,Testes automatizados,"P11 — Como engenheiro, quero garantir regressão dos indicadores.","Testes dos casos com carry-over, cancelamentos, nulos e integridade."
+Product Backlog Item,Documentação e entrega,"P12 — Como stakeholder, quero reproduzir e revisar as evidências.","README, fontes, relatório e artefatos de testes reproduzíveis."
+Product Backlog Item,Exportação avançada de relatórios,"P13 — Como gestor, quero agendar PDF semanal.",Exportação automática de PDF em serviço externo.
+Product Backlog Item,Conector seguro de eventos,"P14 — Como engenheiro, quero conectar uma fonte de laboratório autorizada.","Autenticação, gestão de segredos e teste de integração autorizada."
+Product Backlog Item,Análise de tendência de capacidade,"P15 — Como Scrum Team, queremos avaliar tendência em mais ciclos.",Estudar indicadores com amostra maior e validar limitações.

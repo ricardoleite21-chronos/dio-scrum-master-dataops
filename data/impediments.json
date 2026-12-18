@@ -1,0 +1,38 @@
+[
+  {
+    "id": "IMP-01",
+    "item": "P04",
+    "sprint": "S1",
+    "start_day": 9,
+    "end_day": 10,
+    "description": "Regra de cancelamento não acordada",
+    "action": "Facilitar alinhamento com PO e especialista; P04 retorna ao backlog."
+  },
+  {
+    "id": "IMP-02",
+    "item": "P05",
+    "sprint": "S2",
+    "start_day": 3,
+    "end_day": 4,
+    "description": "Critério de prioridade divergente",
+    "action": "Workshop de critérios de triagem e exemplo de aceite."
+  },
+  {
+    "id": "IMP-03",
+    "item": "P09",
+    "sprint": "S3",
+    "start_day": 2,
+    "end_day": 3,
+    "description": "Rótulos do painel ambíguos",
+    "action": "Revisar unidade e interpretação com stakeholders fictícios."
+  },
+  {
+    "id": "IMP-04",
+    "item": "P13",
+    "sprint": "S3",
+    "start_day": 9,
+    "end_day": null,
+    "description": "Dependência de serviço externo não autorizado",
+    "action": "Reordenar no backlog; não simular implantação."
+  }
+]

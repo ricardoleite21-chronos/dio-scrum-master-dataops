@@ -1,0 +1,15 @@
+group,title,description
+Responsabilidades,Product Owner,Valor do produto e gestão do Product Backlog
+Responsabilidades,Scrum Master,Efetividade e estabelecimento do Scrum
+Responsabilidades,Developers,Plano adaptável e Incremento conforme DoD
+Eventos,Sprint,Container de até um mês
+Eventos,Sprint Planning,Valor da Sprint; seleção de trabalho; plano
+Eventos,Daily Scrum,Inspeção do progresso e adaptação do plano
+Eventos,Sprint Review,Inspeção do resultado e ajustes futuros
+Eventos,Sprint Retrospective,Melhoria da qualidade e efetividade
+Artefatos,Product Backlog,Compromisso Product Goal
+Artefatos,Sprint Backlog,Compromisso Sprint Goal
+Artefatos,Incremento,Compromisso Definition of Done
+Pilares,Transparência,Informações verificáveis e limitações explícitas
+Pilares,Inspeção,Analisar evidências e receber feedback
+Pilares,Adaptação,Ajustar trabalho com base no aprendizado

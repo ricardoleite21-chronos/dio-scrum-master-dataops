@@ -1,0 +1,16 @@
+id,title,story,acceptance,points,priority,component
+P01,Ingestão de execuções,"Como analista, quero carregar eventos para monitorar pipelines.","CSV determinístico, IDs exclusivos e esquema validado.",5,1,Ingestão
+P02,Validação de qualidade,"Como engenheiro, quero evitar registros inválidos.","Rejeitar status, SLA, duração e duplicidade inválidos.",3,2,Qualidade
+P03,Indicadores de operação,"Como gestor, quero visualizar volume e cumprimento de SLA.",Separar cancelamentos e calcular sucesso e SLA sobre execuções elegíveis.,5,3,Operação
+P04,Classificação de ocorrências,"Como analista, quero distinguir falhas, atrasos e cancelamentos.",Classificar cada execução sem acionar serviços externos.,5,4,Operação
+P05,Fila de triagem dry-run,"Como analista, quero priorizar ocorrências sem executar reparos.","Gerar recomendações somente leitura, classificadas por severidade.",5,5,Operação
+P06,Métricas de fluxo,"Como Scrum Team, queremos inspecionar a entrega.","Velocity, throughput, cycle time e WIP calculados respeitando carry-over.",3,6,Gestão
+P07,Trilha de impedimentos,"Como Scrum Master, quero visualizar bloqueios.",Relacionar impedimentos a PBIs e contabilizar duração.,5,7,Gestão
+P08,Tratamento de cancelamentos,"Como gestor, quero evitar classificar cancelamento como falha.",Cancelamentos excluídos do denominador de sucesso e SLA.,3,8,Qualidade
+P09,Dashboard de Sprints,"Como stakeholder, quero inspecionar evolução e objetivos.","Filtros por Sprint, burndown, burnup, velocidade e indicadores.",5,9,Gestão
+P10,Exportar itens para Azure Boards,"Como PO, quero importar backlog no processo Scrum.","CSV Work Item Type, Title, Description e Acceptance Criteria sem IDs.",3,10,Gestão
+P11,Testes automatizados,"Como engenheiro, quero garantir regressão dos indicadores.","Testes dos casos com carry-over, cancelamentos, nulos e integridade.",5,11,Qualidade
+P12,Documentação e entrega,"Como stakeholder, quero reproduzir e revisar as evidências.","README, fontes, relatório e artefatos de testes reproduzíveis.",3,12,Gestão
+P13,Exportação avançada de relatórios,"Como gestor, quero agendar PDF semanal.",Exportação automática de PDF em serviço externo.,2,13,Gestão
+P14,Conector seguro de eventos,"Como engenheiro, quero conectar uma fonte de laboratório autorizada.","Autenticação, gestão de segredos e teste de integração autorizada.",8,14,Ingestão
+P15,Análise de tendência de capacidade,"Como Scrum Team, queremos avaliar tendência em mais ciclos.",Estudar indicadores com amostra maior e validar limitações.,3,15,Gestão

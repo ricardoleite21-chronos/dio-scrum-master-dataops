@@ -1,0 +1,19 @@
+Clean-copy validation — Python Python 3.12.16
+streamlit 1.52.1 pandas 2.2.3 matplotlib 3.10.8 pytest 9.0.2
+Generated 15 PBIs, 14 sprint allocations, 180 synthetic executions.
+S1 scope 18 done 13 SLA 50.91
+S2 scope 21 done 21 SLA 66.07
+S3 scope 18 done 16 SLA 61.67
+PASS: data validated and reports generated.
+data/allocations.csv: OK
+data/backlog.csv: OK
+data/job_runs.csv: OK
+data/impediments.json: OK
+data/sprints.json: OK
+outputs/metrics.json: OK
+templates/azure-boards-import.csv: OK
+...............................                                          [100%]
+31 passed in 2.19s
+PASS: static executive preview generated from validated synthetic data.
+PASS: all local documentation links resolve.
+PASS: clean copy reproduced identical data and reports; all tests succeeded.
