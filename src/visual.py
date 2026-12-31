@@ -1,67 +1,79 @@
-"""Render a static executive portfolio preview using the validated metrics."""
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+"""Deterministic, dependency-free SVG charts for synthetic DataOps metrics."""
+from html import escape
 from src.model import ROOT, load_data, sprint_metrics, sprint_series, ops_metrics, backlog_status
+
+COLORS = ("#087E89", "#8599AD", "#CC9146")
+
+
+def chart(title, rows, category, fields, kind="line", ceiling=None):
+    """Render grouped bars or lines from numeric metric columns (no image decoding)."""
+    width, height = 560, 244
+    left, top, plot_w, plot_h = 43, 46, 495, 150
+    vals = [float(row.get(key) or 0) for row in rows for key, _ in fields]
+    high = max([1, ceiling or 0, *vals])
+    step = plot_w / max(1, len(rows))
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">',
+             '<rect width="560" height="244" rx="12" fill="#fff"/>',
+             f'<text x="18" y="23" fill="#142D47" font-size="15" font-weight="bold">{escape(title)}</text>']
+    for n in range(5):
+        y = top + plot_h * n / 4
+        parts.append(f'<path d="M{left} {y}H{left+plot_w}" stroke="#DCE5EC"/>')
+        parts.append(f'<text x="5" y="{y+4}" font-size="10" fill="#52677B">{high*(4-n)/4:.1f}</text>')
+    for i, row in enumerate(rows):
+        label = escape(str(row[category]))
+        parts.append(f'<text x="{left+(i+.5)*step:.2f}" y="210" text-anchor="middle" font-size="10" fill="#52677B">{label}</text>')
+    for j, (key, label) in enumerate(fields):
+        color = COLORS[j % len(COLORS)]
+        points = []
+        for i, row in enumerate(rows):
+            val = float(row.get(key) or 0)
+            x, y = left+(i+.5)*step, top+plot_h*(1-val/high)
+            if kind == "bar":
+                bw = step*.70/len(fields)
+                parts.append(f'<rect x="{x-step*.35+j*bw:.2f}" y="{y:.2f}" width="{bw-2:.2f}" height="{top+plot_h-y:.2f}" fill="{color}"><title>{escape(str(row[category]))}: {val:g}</title></rect>')
+            else:
+                points.append(f"{x:.2f},{y:.2f}")
+                parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" fill="{color}"><title>{escape(str(row[category]))}: {val:g}</title></circle>')
+        if kind == "line" and points:
+            parts.append(f'<polyline points="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="2.5"/>')
+        parts.append(f'<rect x="{20+j*170}" y="224" width="10" height="10" fill="{color}"/><text x="{34+j*170}" y="233" fill="#142D47" font-size="10">{escape(label)}</text>')
+    if not rows:
+        parts.append('<text x="280" y="122" text-anchor="middle" fill="#52677B">Sem dados</text>')
+    return "".join(parts) + "</svg>"
+
+
+def render_preview(d):
+    trends = [sprint_metrics(d, s["id"]) for s in d["sprints"]]
+    operations = ops_metrics(d["runs"])
+    ratios = [{"sprint": s["id"], **ops_metrics([r for r in d["runs"] if r["sprint"] == s["id"]])} for s in d["sprints"]]
+    statuses = [{"status": label, "count": operations[key]} for key, label in (("succeeded", "Sucesso"), ("failed", "Falha"), ("cancelled", "Cancelamento"))]
+    panels = [
+        chart("Entregas por Sprint", trends, "sprint", [("initial_points", "Plano inicial"), ("completed_points", "Concluído")], "bar"),
+        chart("Burnup · S2", sprint_series(d, "S2"), "day", [("scope", "Escopo"), ("done", "Concluído")]),
+        chart("Cumprimento do SLA", ratios, "sprint", [("sla_pct", "SLA %")], "bar", 100),
+        chart("Estado das execuções", statuses, "status", [("count", "Execuções")], "bar"),
+    ]
+    metrics = [(len(trends), "Sprints simuladas"), (sum(i["state"] == "Done" for i in backlog_status(d)), "PBIs concluídos"),
+               (sum(v["completed_points"] for v in trends), "Pontos concluídos"), (operations["runs"], "Execuções sintéticas")]
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-label="Agile DataOps visão executiva">',
+             '<rect width="1200" height="710" fill="#F4F7FA"/>',
+             '<text x="35" y="42" font-family="sans-serif" font-size="29" font-weight="bold" fill="#142D47">Agile DataOps Command Center</text>',
+             '<text x="35" y="68" font-family="sans-serif" font-size="15" fill="#52677B">Formação DIO · Gestão de entrega e operação · Dados simulados</text>']
+    for i, (value, label) in enumerate(metrics):
+        x = 35 + i*290
+        parts.append(f'<rect x="{x}" y="85" width="265" height="78" rx="11" fill="#fff"/><text x="{x+15}" y="120" fill="#087E89" font-size="27" font-weight="bold">{value}</text><text x="{x+15}" y="146" fill="#142D47" font-size="14">{escape(label)}</text>')
+    for i, panel in enumerate(panels):
+        x, y = 25+(i%2)*590, 178+(i//2)*253
+        parts.append(f'<svg x="{x}" y="{y}" width="570" height="244">{panel}</svg>')
+    parts.append('<text x="35" y="695" fill="#52677B" font-size="12">Story points não são meta de produtividade. Sucesso e SLA excluem cancelamentos.</text></svg>')
+    return "".join(parts)
 
 
 def main():
-    d=load_data()
-    m=[sprint_metrics(d,s["id"]) for s in d["sprints"]]
-    ops=ops_metrics(d["runs"])
-    series=sprint_series(d,"S2")
-    states=backlog_status(d)
-    bg="#F4F7FA"
-    ink="#142D47"
-    teal="#087E89"
-    blue="#8599AD"
-    orange="#CC9146"
-    plt.rcParams.update({"font.family":"DejaVu Sans","font.size":10,"axes.spines.top":False,"axes.spines.right":False})
-    fig=plt.figure(figsize=(13.6,7.6),facecolor=bg)
-    fig.text(.06,.925,"Agile DataOps Command Center",fontsize=25,weight="bold",color=ink)
-    fig.text(.06,.878,"Gestão de entrega e operação | Simulação independente da formação DIO",fontsize=12,color="#52677B")
-    for x,v,l in [(.06,str(len(m)),"Sprints simuladas"),(.295,f"{sum(i['state']=='Done' for i in states)} / {len(states)}","PBIs concluídos"),(.53,str(sum(v["completed_points"] for v in m)),"Pontos concluídos"),(.765,str(ops["runs"]),"Execuções sintéticas")]:
-        fig.text(x,.79,v,fontsize=28,weight="bold",color=teal)
-        fig.text(x,.745,l,fontsize=11,color=ink)
-    a=fig.add_axes([.075,.435,.39,.235],facecolor=bg)
-    x=range(3)
-    a.bar([i-.17 for i in x],[v["initial_points"] for v in m],.34,label="Plano inicial",color=blue)
-    a.bar([i+.17 for i in x],[v["completed_points"] for v in m],.34,label="Concluído",color=teal)
-    for i,v in enumerate(m):
-        a.text(i+.17,v["completed_points"]+.35,str(v["completed_points"]),ha="center",color=ink,weight="bold")
-    a.set_xticks(list(x),["S1","S2","S3"]);a.set_ylim(0,25);a.set_ylabel("Story points")
-    a.set_title("Entregas por Sprint",loc="left",weight="bold",color=ink)
-    a.legend(loc="upper left",frameon=False,ncols=2,fontsize=9)
-    a.grid(axis="y",alpha=.15)
-    b=fig.add_axes([.57,.435,.375,.235],facecolor=bg)
-    days=[p["day"] for p in series]
-    b.step(days,[p["scope"] for p in series],where="post",label="Escopo",color=blue,linewidth=2.5)
-    b.step(days,[p["done"] for p in series],where="post",label="Concluído",color=teal,linewidth=2.5)
-    b.axvline(5,color=orange,linestyle="--",alpha=.7)
-    b.text(5.2,15.2,"+3 pontos",fontsize=9,color="#805A23")
-    b.set_xticks(range(0,11,2));b.set_ylim(0,25);b.set_xlabel("Dia útil");b.set_ylabel("Story points")
-    b.set_title("Burnup · S2",loc="left",weight="bold",color=ink);b.legend(loc="upper left",frameon=False,fontsize=9);b.grid(alpha=.15)
-    c=fig.add_axes([.075,.115,.39,.21],facecolor=bg)
-    ratios=[ops_metrics([r for r in d["runs"] if r["sprint"]==s["id"]]) for s in d["sprints"]]
-    c.bar(x,[v["sla_pct"] for v in ratios],.56,color=teal)
-    for i,v in enumerate(ratios):
-        c.text(i,v["sla_pct"]+2,f"{v['sla_pct']:.1f}%".replace(".",","),ha="center",color=ink,weight="bold")
-    c.set_xticks(list(x),["S1","S2","S3"]);c.set_ylim(0,100);c.set_ylabel("% das execuções elegíveis")
-    c.set_title("Cumprimento do SLA",loc="left",weight="bold",color=ink);c.grid(axis="y",alpha=.15)
-    e=fig.add_axes([.57,.115,.375,.21],facecolor=bg)
-    names=["Sucesso","Falha","Cancelamento"]
-    vals=[ops["succeeded"],ops["failed"],ops["cancelled"]]
-    e.barh(names[::-1],vals[::-1],color=[blue,orange,teal],height=.55)
-    for i,v in enumerate(vals[::-1]):
-        e.text(v+2,i,str(v),va="center",color=ink,weight="bold")
-    e.set_xlim(0,180);e.set_xlabel("Execuções (contagem)");e.set_title("Estado das execuções",loc="left",weight="bold",color=ink)
-    e.grid(axis="x",alpha=.15)
-    fig.text(.06,.032,"Dados simulados · Story points não são meta de produtividade · SLA e sucesso excluem cancelamentos",fontsize=10,color="#52677B")
-    path=ROOT/"docs/assets/visao-executiva.png"
-    fig.savefig(path,dpi=150,facecolor=bg)
-    plt.close(fig)
-    print("PASS: static executive preview generated from validated synthetic data.")
+    output = ROOT / "docs/assets/visao-executiva.svg"
+    output.write_text(render_preview(load_data()), encoding="utf-8")
+    print("PASS: static executive SVG preview generated from validated synthetic data.")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

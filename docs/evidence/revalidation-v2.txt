@@ -1,0 +1,14 @@
+Revalidação V2 — 30/12/2026
+Python 3.12.16; ambiente virtual limpo; dependências fixadas.
+44/44 testes aprovados; 390/390 instruções Python (src e dashboard), 100%.
+Gate: coverage report -m --fail-under=100.
+Pip check: sem dependências quebradas.
+pip-audit --local: nenhuma vulnerabilidade conhecida encontrada.
+Pillow: ausente (importlib.util.find_spec('PIL') is None).
+Bandit: 0 ocorrências; exceção B311 exclusivamente para random.Random(2026) na geração determinística de dados fictícios, sem uso criptográfico.
+Validação Uvicorn em loopback: página HTTP 200, cinco gráficos SVG; CSV filtrado S2/FALHA retornou cinco ocorrências DRY_RUN.
+Dados, JSON de métricas, CSV Azure Boards, src/model.py, certificado PDF e licença comparados byte a byte; idênticos à V1.
+Mantidos Sprint, burndown, burnup, pontos por Sprint, WIP, cycle time, impedimentos, indicadores operacionais, triagem, filtros, backlog, exportações, simulados completos e incompletos, e CLI.
+Preview original PNG preservado como histórico; SVG V2 gerado a partir dos indicadores validados.
+Cobertura de instruções não equivale a cobertura de ramificações ou ausência absoluta de defeitos.
+Acompanhe os resultados remotos no GitHub Actions: https://github.com/ricardoleite21-chronos/dio-scrum-master-dataops/actions

@@ -66,7 +66,8 @@ def main():
     (DATA/"impediments.json").write_text(json.dumps(BLOCKERS, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     write_csv("backlog.csv", ["id","title","story","acceptance","points","priority","component"], ITEMS)
     write_csv("allocations.csv", ["sprint","item","added_day","start_day","done_day"], ALLOC)
-    rng = random.Random(2026)
+    # Deterministic synthetic data only; never used for security tokens.
+    rng = random.Random(2026)  # nosec B311
     rows=[]
     for si, sprint in enumerate(SPRINTS):
         for day in range(1,11):

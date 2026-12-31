@@ -1,11 +1,13 @@
-# Agile DataOps Command Center | DIO Scrum Master
+# Agile DataOps Command Center | DIO Scrum Master — V2
 
 [![Formação DIO](https://img.shields.io/badge/DIO-Scrum%20Master%20Formation-6B46C1?style=flat-square)](https://www.dio.me/curso-certificacao-scrum-master)
 [![Scrum Guide](https://img.shields.io/badge/Scrum-Guide%202020-005F87?style=flat-square)](https://scrumguides.org/download.html)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.52.1-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](dashboard/app.py)
+[![FastAPI](https://img.shields.io/badge/FastAPI-HTML%20%2B%20SVG-009688?style=flat-square&logo=fastapi&logoColor=white)](dashboard/app.py)
 [![Azure Boards](https://img.shields.io/badge/Azure%20Boards-CSV%20template-0078D4?style=flat-square)](templates/azure-boards-import.csv)
-[![Testes](https://img.shields.io/badge/Pytest-31%20aprovados-2E8B57?style=flat-square)](docs/evidence/pytest.txt)
+[![Testes](https://img.shields.io/badge/Pytest-44%20aprovados-2E8B57?style=flat-square)](docs/evidence/revalidation-v2.txt)
+[![Cobertura](https://img.shields.io/badge/Cobertura-100%25-2E8B57?style=flat-square)](docs/evidence/revalidation-v2.txt)
+[![CI](https://github.com/ricardoleite21-chronos/dio-scrum-master-dataops/actions/workflows/quality.yml/badge.svg)](https://github.com/ricardoleite21-chronos/dio-scrum-master-dataops/actions/workflows/quality.yml)
 [![Dados](https://img.shields.io/badge/Dados-Sint%C3%A9ticos-087E89?style=flat-square)](data/job_runs.csv)
 [![Licença](https://img.shields.io/badge/C%C3%B3digo-MIT-2E8B57?style=flat-square)](LICENSE)
 
@@ -15,7 +17,7 @@ Estudo de caso independente de gestão ágil de um produto de observabilidade de
 
 > Portfólio educacional: as Sprints, reuniões, equipes e execuções operacionais são fictícias. O código, as saídas e os testes automatizados foram efetivamente executados localmente. Não representa certificação PSM I da Scrum.org, atuação em cases públicos ou acesso a ambiente corporativo.
 
-![Prévia executiva com resultados sintéticos, evolução das Sprints e métricas de operação](docs/assets/visao-executiva.png)
+![Prévia executiva com resultados sintéticos, evolução das Sprints e métricas de operação](docs/assets/visao-executiva.svg)
 
 ## Problema e objetivo
 
@@ -58,7 +60,7 @@ flowchart LR
     A["Dados sintéticos determinísticos"] --> B["Validação de contratos"]
     B --> C["Métricas Scrum e fluxo"]
     B --> D["KPIs operação e triagem dry-run"]
-    C --> E["Dashboard Streamlit"]
+    C --> E["Dashboard FastAPI / SVG"]
     D --> E
     C --> F["Relatório JSON"]
     D --> F
@@ -88,7 +90,7 @@ A velocidade é uma métrica complementar, não exigência Scrum ou medida indiv
 | Sucesso operacional entre elegíveis | 90,64% |
 | Atendimento SLA entre elegíveis | 59,65% |
 | Cancelamentos informativos | 9 |
-| Testes automatizados aprovados | 31 |
+| Testes automatizados aprovados | 44 |
 | Questões autorais de prática | 20 |
 
 A amostra não demonstra melhoria real: a S3, por exemplo, apresentou SLA menor que a S2. As métricas são transparentes sobre denominadores e carry-over. [Definições e dados](docs/metricas-e-dados.md) · [Resultados completos](outputs/metrics.json)
@@ -100,7 +102,7 @@ A amostra não demonstra melhoria real: a S3, por exemplo, apresentou SLA menor 
 - Backlog: prioridade, histórias, aceite, estado no cenário e seleção de trabalho por Sprint.
 - Exportação para Azure Boards: modelo CSV para processo Scrum; importação depende de projeto autorizado e conferência dos campos.
 - Simulados autorais: vinte questões em dois conjuntos interativos, com correção e justificativas.
-- Evidências de qualidade: validações de dados, reconciliações, testes de funções e testes da aplicação Streamlit com AppTest.
+- Evidências de qualidade: validações de dados, reconciliações, testes de funções e testes HTTP da aplicação FastAPI com TestClient.
 
 ## Reprodução
 
@@ -116,10 +118,10 @@ python -m src.generate_data
 python -m src.report
 python -m pytest -q
 python -m src.visual
-python -m streamlit run dashboard/app.py
+python -m uvicorn dashboard.app:app --host 127.0.0.1 --port 8000
 ```
 
-Abra o endereço local mostrado pelo Streamlit (normalmente localhost:8501). O arquivo JSON versionado e a prévia PNG podem ser consultados sem iniciar a aplicação.
+Abra http://127.0.0.1:8000. O arquivo JSON versionado e a prévia SVG podem ser consultados sem iniciar a aplicação. A interface não executa ações remotas nem requer JavaScript.
 
 Para praticar via terminal:
 
@@ -133,16 +135,16 @@ python -m src.quiz --group Cenários
 | Verificação | Resultado | Evidência |
 |---|---|---|
 | Dados sintéticos e relatórios | Executados | [JSON](outputs/metrics.json) |
-| Testes de domínio, métricas e quizzes | Aprovados | [Pytest](docs/evidence/pytest.txt) |
-| Streamlit AppTest: renderização, filtros, correção | Aprovado | [Testes](tests/test_dashboard.py) |
+| Testes de domínio, métricas e quizzes | 44/44 aprovados; 390/390 instruções (100%) | [Revalidação V2](docs/evidence/revalidation-v2.txt) |
+| FastAPI TestClient: renderização, filtros, exportações e correção | Aprovado | [Testes](tests/test_dashboard.py) |
 | Reconstrução a partir de cópia limpa | Aprovada | [Registro](docs/evidence/reproducibility.txt) |
-| Preview visual | Gerado | [PNG](docs/assets/visao-executiva.png) |
+| Preview visual | Gerado | [SVG](docs/assets/visao-executiva.svg) |
 | CSV Azure Boards | Gerado e validado localmente | [CSV](templates/azure-boards-import.csv) |
 | Miro | Conteúdo portátil, board externo não publicado | [Modelo](templates/miro-cards.csv) |
 | Azure Boards importação real | Documentada, não executada | [Guia](templates/README.md) |
-| GitHub Actions | Workflow configurado; execução remota após publicação | [Workflow](.github/workflows/quality.yml) |
+| GitHub Actions | Cobertura de 100% obrigatória e dependências auditadas | [Execuções](https://github.com/ricardoleite21-chronos/dio-scrum-master-dataops/actions) |
 
-O Streamlit foi testado por AppTest no runtime local (sem reivindicar deploy em servidor externo ou screenshot de navegador). Nenhuma recomendação de triagem executa alteração em pipeline real.
+A V2 removeu Streamlit, Matplotlib, Pandas e Pillow por segurança, substituindo a visualização por HTML/SVG renderizado no servidor. Os 180 registros fictícios, métricas, backlog, CSV e certificado foram preservados; os relatórios regenerados são byte a byte idênticos aos originais. Os testes da interface usam HTTP local; o servidor Uvicorn foi verificado em loopback, sem reivindicar deploy externo. Nenhuma recomendação executa alteração em pipeline real. A prévia PNG e evidências da V1 permanecem como histórico. A auditoria de dependências da V2 não apontou vulnerabilidades conhecidas; o Bandit tem uma única exceção B311 documentada para a semente determinística de dados sintéticos, que não gera tokens ou segredos.
 
 ## Estrutura do repositório
 
@@ -153,7 +155,7 @@ O Streamlit foi testado por AppTest no runtime local (sem reivindicar deploy em 
 ├── 03-hands-on-dataops/        # backlog, DoD e registros simulados
 ├── 04-psm-i-preparation/       # roteiro de estudos
 ├── 05-practice-assessments/    # questões autorais
-├── dashboard/                # Streamlit
+├── dashboard/                # FastAPI + HTML/SVG
 ├── data/                     # snapshots fictícios
 ├── docs/                     # certificado, fontes, evidências e visual
 ├── outputs/                  # relatório JSON
@@ -168,7 +170,7 @@ O Streamlit foi testado por AppTest no runtime local (sem reivindicar deploy em 
 
 ## Competências
 
-Agile Project Management · Scrum · DataOps · Data Quality · Gestão de Produto · Gestão de Impedimentos · Engenharia de Dados · Facilitação · Métricas de Fluxo · Python · Streamlit · Azure Boards
+Agile Project Management · Scrum · DataOps · Data Quality · Gestão de Produto · Gestão de Impedimentos · Engenharia de Dados · Facilitação · Métricas de Fluxo · Python · FastAPI · SVG · Azure Boards
 
 ## Licença
 
